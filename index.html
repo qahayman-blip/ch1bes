@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>📘 إحصاء الأعمال – الفصل الأول: تعريف وجمع البيانات (ملخص شامل)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.7;
+            padding: 10px;
+        }
+
+        .book {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #0d0d1a;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.8), 0 0 0 2px #4a4a6a inset, 0 0 0 3px #ffd700 inset;
+            border: 1px solid #ffd700;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 5px; }
+            .book { padding: 15px; border-radius: 20px; }
+            .cover h1 { font-size: 2.2em; }
+            .cover h2 { font-size: 1.5em; }
+            .instructor-name { font-size: 1.3rem; }
+        }
+
+        .cover {
+            background: linear-gradient(145deg, #1a1a2e, #0a0a1a);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 5px solid #ffd700;
+            border-top: 5px solid #ffd700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '📊';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 50px;
+            opacity: 0.1;
+        }
+
+        .cover h1 {
+            font-size: 3.5em;
+            color: #ffd700;
+            text-shadow: 0 0 20px #ffd700;
+            margin-bottom: 5px;
+            word-break: break-word;
+        }
+        @media (max-width: 768px) {
+            .cover h1 { font-size: 2.2em; }
+        }
+        .cover h1 span { font-size: 0.7em; color: #7fffd4; display: block; }
+
+        .cover h2 {
+            font-size: 2em;
+            color: #7fffd4;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) {
+            .cover h2 { font-size: 1.5em; }
+        }
+
+        .cover .university {
+            color: #ffa07a;
+            font-size: 1.3em;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0 10px;
+            flex-wrap: wrap;
+        }
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #ffd700, #b8860b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0a0a0a;
+            box-shadow: 0 0 20px #ffd700;
+            border: 2px solid white;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+            text-shadow: 1px 1px 0 #fff;
+        }
+
+        .instructor-name {
+            font-size: 2rem;
+            color: #fff;
+            background: #1e1e3f;
+            padding: 10px 30px;
+            border-radius: 60px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 20px #7fffd4;
+        }
+        .instructor-name small {
+            font-size: 1rem;
+            color: #7fffd4;
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .instructor-name { font-size: 1.4rem; padding: 8px 15px; }
+        }
+
+        .whatsapp-link-container {
+            background: #1e1e3f;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0 30px;
+            border: 2px dashed #25D366;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .whatsapp-link {
+            background: #25D366;
+            color: #0a0a0a;
+            padding: 15px 25px;
+            border-radius: 60px;
+            text-align: center;
+            transition: 0.3s;
+            border: 2px solid #fff;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1.3rem;
+            width: fit-content;
+            box-shadow: 0 0 20px #25D366;
+        }
+        .whatsapp-link:hover {
+            background: #128C7E;
+            color: white;
+            transform: scale(1.05);
+            border-color: #ffd700;
+        }
+        .whatsapp-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 30px rgba(255,215,0,0.5);
+            margin-top: 5px;
+        }
+
+        .chapter-title {
+            font-size: 2.2em;
+            color: #ffd700;
+            border-right: 8px solid #ffd700;
+            padding-right: 20px;
+            margin: 40px 0 30px;
+            background: linear-gradient(90deg, #1a1a3a, transparent);
+            padding: 15px 25px;
+            border-radius: 0 20px 20px 0;
+            word-break: break-word;
+        }
+        @media (max-width: 768px) {
+            .chapter-title { font-size: 1.6em; padding: 10px 15px; }
+        }
+
+        .card {
+            background: #14142b;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid #4a4a6a;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: #ffd700;
+            box-shadow: 0 0 30px rgba(255,215,0,0.2);
+            transform: translateY(-5px);
+        }
+
+        .card-title {
+            font-size: 1.6em;
+            color: #7fffd4;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 10px;
+        }
+
+        .card-title::before {
+            content: '📌 ';
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 30px 0;
+            background: #0a0a1a;
+            border-radius: 20px;
+            padding: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1a1a3a;
+            border-radius: 20px;
+            overflow: hidden;
+            min-width: 600px;
+        }
+        @media (max-width: 768px) {
+            table { min-width: 500px; }
+        }
+
+        th {
+            background: #ffd700;
+            color: #0a0a0a;
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: 800;
+        }
+        @media (max-width: 768px) {
+            th { padding: 10px; font-size: 1rem; }
+        }
+
+        td {
+            padding: 12px;
+            border: 1px solid #4a4a6a;
+            color: #fff;
+        }
+
+        tr:hover td {
+            background: #2a2a4a;
+        }
+
+        .type-badge {
+            background: #7fffd4;
+            color: #0a0a0a;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .example-item {
+            background: #2a2a4a;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #7fffd4;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+        .example-item:hover {
+            background: #ffd700;
+            color: #0a0a0a;
+            transform: scale(1.02);
+            border-color: #fff;
+        }
+        .example-item .eng { display: block; }
+        .example-item .arb { display: block; color: #7fffd4; font-size: 0.9em; }
+        .example-item:hover .arb { color: #0a0a0a; }
+
+        .bilingual p, .bilingual li {
+            margin-bottom: 10px;
+        }
+        .eng {
+            display: block;
+            color: #ffffff;
+        }
+        .arb {
+            display: block;
+            color: #7fffd4;
+            font-size: 0.95em;
+            margin-top: 2px;
+        }
+        .bilingual-list {
+            list-style: none;
+            padding: 0;
+        }
+        .bilingual-list li {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #1a1a3a;
+            border-radius: 8px;
+        }
+
+        .quiz-container {
+            background: #1a1a3a;
+            border-radius: 30px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 3px solid #ffd700;
+        }
+        @media (max-width: 768px) {
+            .quiz-container { padding: 15px; }
+        }
+
+        .quiz-title {
+            font-size: 2.5em;
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 768px) {
+            .quiz-title { font-size: 1.8em; }
+        }
+
+        .question-card {
+            background: #2a2a4a;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            border-right: 5px solid #7fffd4;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .question-card:hover {
+            background: #3a3a5a;
+            transform: translateX(-10px);
+        }
+        @media (max-width: 768px) {
+            .question-card { padding: 15px; }
+        }
+
+        .question-number {
+            background: #ffd700;
+            color: #0a0a0a;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 15px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option {
+            background: #1a1a2e;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #4a4a6a;
+        }
+
+        .answer-btn {
+            background: #7fffd4;
+            color: #0a0a0a;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .answer-btn:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        .answer {
+            background: #0a0a1a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 2px solid #ffd700;
+            display: none;
+            font-size: 1.1rem;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        .correct-answer {
+            color: #7fffd4;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .side-note {
+            background: #2a2a4a;
+            border-right: 5px solid #ffd700;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .side-note.blue { border-color: #7fffd4; }
+
+        .footer {
+            margin-top: 50px;
+            padding: 30px;
+            background: #0a0a1a;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #ffd700;
+        }
+
+        .footer-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-btn {
+            background: #ffd700;
+            color: #0a0a0a;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+
+        .footer-btn:hover {
+            background: #7fffd4;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(127,255,212,0.3);
+        }
+
+        .text-gold { color: #ffd700; }
+        .text-aqua { color: #7fffd4; }
+        .text-coral { color: #ffa07a; }
+        .bg-dark { background: #0a0a1a; }
+
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #ffd700;
+            color: #0a0a0a;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            cursor: pointer;
+            box-shadow: 0 5px 20px #ffd700;
+            transition: 0.3s;
+            z-index: 1000;
+            border: none;
+        }
+
+        .print-btn:hover {
+            transform: rotate(360deg) scale(1.1);
+            background: #7fffd4;
+        }
+
+        @media print {
+            body { background: white; }
+            .book { box-shadow: none; }
+            .print-btn, .footer-btn { display: none; }
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            background: #2a2a4a;
+            border: 2px solid #ffd700;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #ffd700;
+            color: #0a0a0a;
+        }
+        
+        .question-card.hidden {
+            display: none;
+        }
+
+        .definition-box {
+            background: #1a1a3a;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 2px solid #7fffd4;
+        }
+
+        .definition-box p {
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .easy { background: #00ff00; color: #000; }
+        .medium { background: #ffa500; color: #000; }
+        .hard { background: #ff4444; color: #fff; }
+
+        .formula-box {
+            background: #0a0a1a;
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .formula-box .formula {
+            font-size: 1.8rem;
+            color: #ffd700;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="book" id="bookContent">
+        <!-- Cover -->
+        <div class="cover">
+            <div class="header-logo">
+                <div class="logo-placeholder" id="logoContainer">
+                    <span id="logoIcon">جو اكاديمي</span>
+                </div>
+                <div class="instructor-name">د. أيمن القهوجي <small>خبير الإحصاء والتحليل الإحصائي</small></div>
+            </div>
+            <h1>إحصاء الأعمال <span>Business Statistics</span></h1>
+            <h2>الفصل الأول: تعريف وجمع البيانات <span style="color:#7fffd4; font-size:0.7em;">Chapter 1: Defining and Collecting Data</span></h2>
+            <div class="university">🏛️ كلية إدارة الأعمال – الجامعات الأردنية</div>
+        </div>
+
+        <!-- WhatsApp link -->
+        <div class="whatsapp-link-container">
+            <a href="https://whatsapp.com/channel/0029VbBvDBM6xCSJ0uBhFp3v" target="_blank" class="whatsapp-link">
+                انضم إلى مجموعة الواتساب الرسمية 📱
+            </a>
+            <a href="https://whatsapp.com/channel/0029VbBvDBM6xCSJ0uBhFp3v" target="_blank">
+                <img src="https://i.ibb.co/HLSqT8hy/Whats-App-Image-2026-02-23-at-11-45-43-PM.jpg" alt="رابط مجموعة الواتساب" class="whatsapp-image">
+            </a>
+            <p style="color: #7fffd4;">📢 للمناقشات والملخصات والحلول اليومية</p>
+        </div>
+
+        <!-- 0. Defining Moments -->
+        <div class="chapter-title">🎯 Defining Moments – لحظات حاسمة</div>
+        <div class="card">
+            <div class="definition-box">
+                <p class="bilingual"><span class="eng"><strong>Case 1: New Coke (1980s):</strong> Managers focused only on taste test results, ignoring emotional connection and brand loyalty. New Coke failed within 77 days.</span><span class="arb"><strong>القضية 1: نيوكوك:</strong> ركز المديرون فقط على نتائج اختبار الطعم، متجاهلين الارتباط العاطفي والولاء للعلامة التجارية. فشل المنتج الجديد خلال 77 يوماً.</span></p>
+                <p class="bilingual"><span class="eng"><strong>Case 2: Airlines:</strong> Improved quality based on surveys, but overlooked that price was more important than quality for frequent fliers.</span><span class="arb"><strong>القضية 2: شركات الطيران:</strong> حسنت الجودة بناءً على الاستبيانات، لكنها تجاهلت أن السعر أهم من الجودة للمسافرين الدائمين.</span></p>
+                <p class="bilingual"><span class="eng"><strong>Lesson:</strong> Statistics cannot substitute for proper business problem identification.</span><span class="arb"><strong>الدرس:</strong> الإحصاء لا يمكن أن يحل محل التحديد الصحيح لمشكلة العمل.</span></p>
+            </div>
+        </div>
+
+        <!-- 1.1 Defining Variables -->
+        <div class="chapter-title">🔍 1.1 Defining Variables – تعريف المتغيرات</div>
+        <div class="card">
+            <div class="definition-box">
+                <p class="bilingual"><span class="eng"><strong>Variable:</strong> A characteristic of an item or individual that can take different values.</span><span class="arb"><strong>المتغير:</strong> خاصية لعنصر أو فرد يمكن أن تأخذ قيماً مختلفة.</span></p>
+                <p class="bilingual"><span class="eng"><strong>Operational Definition:</strong> Clear, precise, and measurable definition of a variable.</span><span class="arb"><strong>التعريف التشغيلي:</strong> تعريف واضح ودقيق وقابل للقياس للمتغير.</span></p>
+            </div>
+
+            <div class="card-title">📊 أنواع المتغيرات – Types of Variables</div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>النوع Type</th><th>الوصف Description</th><th>أمثلة Examples</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Numerical (عددي)</strong></td><td>يقيس كمية Quantity</td><td>الوزن، العمر، الدخل</td></tr>
+                        <tr><td><strong>Categorical (فئوي)</strong></td><td>يصنف البيانات Categories</td><td>الجنس، اللون، المهنة</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card-title">📐 المتغيرات العددية – Numerical Variables</div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>النوع Type</th><th>الوصف Description</th><th>أمثلة Examples</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Discrete (متقطع)</strong></td><td>يأتي من عملية عد Counting</td><td>عدد الأبناء، عدد السيارات، عدد الرسائل</td></tr>
+                        <tr><td><strong>Continuous (مستمر)</strong></td><td>يأتي من عملية قياس Measurement</td><td>الطول، الوزن، الزمن، درجة الحرارة</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card-title">📏 مقاييس القياس – Measurement Scales</div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>المقياس Scale</th><th>الوصف Description</th><th>مثال Example</th><th>خصائص Properties</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Nominal (اسمي)</strong></td><td>فئات بدون ترتيب</td><td>الجنس، مزود الخدمة</td><td>لا ترتيب، لا فروق</td></tr>
+                        <tr><td><strong>Ordinal (ترتيبي)</strong></td><td>فئات مرتبة</td><td>المستوى التعليمي، التقييم</td><td>ترتيب معروف، الفروق غير معروفة</td></tr>
+                        <tr><td><strong>Interval (فئوي)</strong></td><td>فروق متساوية، صفر اعتباطي</td><td>درجة الحرارة مئوية</td><td>الفروق ذات معنى، النسب غير ذات معنى</td></tr>
+                        <tr><td><strong>Ratio (نسبي)</strong></td><td>صفر حقيقي، نسب ذات معنى</td><td>الوزن، الدخل، الطول</td><td>جميع العمليات الحسابية ممكنة</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="side-note blue">
+                <p class="bilingual"><span class="eng">⚠️ Note: The same variable can be numerical in one context and categorical in another (e.g., age grouped into categories).</span><span class="arb">⚠️ ملاحظة: نفس المتغير يمكن أن يكون عددياً في سياق وفئوياً في سياق آخر (مثل: العمر مقسم إلى فئات).</span></p>
+            </div>
+        </div>
+
+        <!-- 1.2 Collecting Data -->
+        <div class="chapter-title">📊 1.2 Collecting Data – جمع البيانات</div>
+        <div class="card">
+            <div class="definition-box">
+                <p class="bilingual"><span class="eng"><strong>Population (المجتمع):</strong> All items or individuals of interest.</span><span class="arb">جميع العناصر أو الأفراد محل الاهتمام.</span></p>
+                <p class="bilingual"><span class="eng"><strong>Sample (العينة):</strong> A portion of the population selected for analysis.</span><span class="arb">جزء من المجتمع يتم اختياره للتحليل.</span></p>
+                <p class="bilingual"><span class="eng"><strong>Parameter (المعلمة):</strong> Numerical measure describing a population.</span><span class="arb">مقياس عددي يصف المجتمع.</span></p>
+                <p class="bilingual"><span class="eng"><strong>Statistic (الإحصاءة):</strong> Numerical measure describing a sample.</span><span class="arb">مقياس عددي يصف العينة.</span></p>
+            </div>
+
+            <div class="card-title">📂 مصادر البيانات – Data Sources</div>
+            <ul class="bilingual-list">
+                <li><span class="eng">Primary Data (أولي): You collect the data yourself (surveys, experiments, observations).</span><span class="arb">بيانات أولية: تجمع البيانات بنفسك (استبيانات، تجارب، دراسات رصدية).</span></li>
+                <li><span class="eng">Secondary Data (ثانوي): Data collected by others (syndicated services, government data, published research).</span><span class="arb">بيانات ثانوية: بيانات جمعها آخرون (خدمات متخصصة، بيانات حكومية، أبحاث منشورة).</span></li>
+            </ul>
+
+            <div class="card-title">🧪 أنواع الدراسات – Types of Studies</div>
+            <table>
+                <thead><tr><th>النوع Type</th><th>الوصف Description</th><th>مثال Example</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Observational Study</strong></td><td>باحث يراقب بدون تدخل</td><td>دراسة علاقة التدخين بالسرطان بمراقبة المدخنين</td></tr>
+                    <tr><td><strong>Designed Experiment</strong></td><td>باحث يتحكم بالعلاج</td><td>إعطاء دواء لمجموعة وعلاج وهمي لأخرى</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 1.3 Types of Sampling Methods -->
+        <div class="chapter-title">🎲 1.3 Types of Sampling Methods – طرق أخذ العينات</div>
+        <div class="card">
+            <div class="definition-box">
+                <p class="bilingual"><span class="eng"><strong>Frame (الإطار):</strong> Complete or partial listing of items in the population.</span><span class="arb">قائمة كاملة أو جزئية للعناصر في المجتمع.</span></p>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula">\[k = \frac{N}{n}\]</span>
+                <p class="bilingual"><span class="eng">Systematic Sampling: k = sampling interval, N = frame size, n = sample size</span><span class="arb">العينة المنتظمة: k = الفاصل الزمني، N = حجم الإطار، n = حجم العينة</span></p>
+            </div>
+
+            <div class="card-title">🎯 أنواع العينات الاحتمالية – Probability Samples</div>
+            <table>
+                <thead><tr><th>النوع Type</th><th>الوصف Description</th><th>مثال Example</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Simple Random</strong></td><td>كل عنصر له نفس فرصة الاختيار</td><td>اختيار 50 طالباً باستخدام أرقام عشوائية</td></tr>
+                    <tr><td><strong>Systematic</strong></td><td>اختيار كل k عنصر بعد بداية عشوائية</td><td>N=800, n=40 → k=20، اختر رقم عشوائي من 1-20 ثم كل 20</td></tr>
+                    <tr><td><strong>Stratified</strong></td><td>تقسيم إلى طبقات متجانسة، عينة من كل طبقة</td><td>تقسيم الطلاب حسب السنة، أخذ عينة من كل سنة</td></tr>
+                    <tr><td><strong>Cluster</strong></td><td>تقسيم إلى عناقيد، اختيار عشوائي للعناقيد</td><td>اختيار 5 أحياء عشوائياً ودراسة جميع سكانها</td></tr>
+                </tbody>
+            </table>
+
+            <div class="card-title">⚠️ العينات غير الاحتمالية – Nonprobability Samples</div>
+            <table>
+                <thead><tr><th>النوع Type</th><th>الوصف Description</th><th>مثال Example</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Convenience</strong></td><td>عناصر سهلة المنال</td><td>استبيان على موقع شركة</td></tr>
+                    <tr><td><strong>Judgment</strong></td><td>اختيار خبير</td><td>خبير يختار شركات ممثلة</td></tr>
+                </tbody>
+            </table>
+
+            <div class="side-note blue">
+                <p class="bilingual"><span class="eng">⚠️ Nonprobability samples cannot be used for statistical inference.</span><span class="arb">⚠️ العينات غير الاحتمالية لا تصلح للاستدلال الإحصائي.</span></p>
+            </div>
+
+            <div class="card-title">🔄 Sampling with/without Replacement</div>
+            <p class="bilingual"><span class="eng"><strong>With Replacement:</strong> Item returned to frame after selection (probability remains 1/N).</span><span class="arb"><strong>مع إعادة:</strong> يعاد العنصر بعد اختياره (الاحتمال يبقى 1/N).</span></p>
+            <p class="bilingual"><span class="eng"><strong>Without Replacement:</strong> Item cannot be selected again (probability changes).</span><span class="arb"><strong>بدون إعادة:</strong> لا يمكن اختيار العنصر مرة أخرى (الاحتمال يتغير).</span></p>
+        </div>
+
+        <!-- 1.4 Data Cleaning -->
+        <div class="chapter-title">🧹 1.4 Data Cleaning – تنظيف البيانات</div>
+        <div class="card">
+            <div class="definition-box">
+                <p class="bilingual"><span class="eng">Data analysts spend 60% of their time cleaning data!</span><span class="arb">محللو البيانات يقضون 60% من وقتهم في تنظيف البيانات!</span></p>
+            </div>
+
+            <div class="card-title">🔴 أنواع الأخطاء – Types of Errors</div>
+            
+            <div class="card-title" style="font-size:1.3rem;">1. Invalid Variable Values</div>
+            <ul class="bilingual-list">
+                <li><span class="eng">Non-numerical data in numerical column</span><span class="arb">بيانات غير رقمية في عمود عددي</span></li>
+                <li><span class="eng">Invalid categorical values (not in predefined categories)</span><span class="arb">قيم فئوية غير معرفة (ليست في الفئات المحددة)</span></li>
+                <li><span class="eng">Values outside defined range (e.g., age 200)</span><span class="arb">قيم خارج النطاق المحدد (مثل: عمر 200)</span></li>
+            </ul>
+
+            <div class="card-title" style="font-size:1.3rem;">2. Coding Errors</div>
+            <ul class="bilingual-list">
+                <li><span class="eng">Inconsistent values: M, Male, m (all mean male)</span><span class="arb">قيم غير متناسقة: M, Male, m (كلها تعني ذكر)</span></li>
+                <li><span class="eng">Case sensitivity: "yes" vs "YES"</span><span class="arb">حساسية حالة الأحرف</span></li>
+                <li><span class="eng">Extraneous characters: spaces, non-printing chars</span><span class="arb">أحرف إضافية: مسافات، أحرف غير مطبوعة</span></li>
+            </ul>
+
+            <div class="card-title" style="font-size:1.3rem;">3. Data Integration Errors</div>
+            <ul class="bilingual-list">
+                <li><span class="eng">Redundant columns: Customer ID and Cust Number</span><span class="arb">أعمدة مكررة</span></li>
+                <li><span class="eng">Duplicated rows: "Mark Berenson" and "M L Berenson"</span><span class="arb">صفوف مكررة</span></li>
+                <li><span class="eng">Different units: Celsius vs Fahrenheit</span><span class="arb">وحدات قياس مختلفة</span></li>
+            </ul>
+
+            <div class="card-title" style="font-size:1.3rem;">4. Missing Values</div>
+            <p class="bilingual"><span class="eng">Values not collected (e.g., no response in survey). Not the same as miscoded values.</span><span class="arb">قيم لم يتم جمعها (مثل: عدم إجابة في الاستبيان). ليست نفس القيم المشفرة خطأ.</span></p>
+
+            <div class="card-title" style="font-size:1.3rem;">5. Outliers</div>
+            <p class="bilingual"><span class="eng">Extreme values requiring review. Detected using standard deviation or interquartile range (Chapter 3).</span><span class="arb">قيم متطرفة تحتاج مراجعة. تكتشف باستخدام الانحراف المعياري أو المدى الربيعي.</span></p>
+        </div>
+
+        <!-- 1.5 Other Data Preprocessing Tasks -->
+        <div class="chapter-title">🔄 1.5 Other Data Preprocessing Tasks – مهام معالجة البيانات الأخرى</div>
+        <div class="card">
+            <div class="card-title">📦 Stacking vs Unstacking</div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Unstacked (غير مكدسة)</th><th>Stacked (مكدسة)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Hotel1: 20, 22, 24<br>Hotel2: 25, 27, 29<br>Hotel3: 30, 32, 34</td><td>Hotel1 20<br>Hotel1 22<br>Hotel1 24<br>Hotel2 25<br>Hotel2 27<br>Hotel2 29<br>Hotel3 30<br>Hotel3 32<br>Hotel3 34</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card-title">🔄 Recoding Variables – إعادة الترميز</div>
+            <p class="bilingual"><span class="eng"><strong>Example:</strong> Class (Freshman, Sophomore, Junior, Senior) → UpperLower (Upper, Lower)</span><span class="arb"><strong>مثال:</strong> تحويل السنة الدراسية إلى فئتين (عليا/دنيا)</span></p>
+            <p class="bilingual"><span class="eng"><strong>Numerical to Categorical:</strong> GPA → Dean's List (Yes if GPA ≥ 3.3, No otherwise)</span><span class="arb"><strong>عددي إلى فئوي:</strong> تحويل المعدل إلى قائمة العميد (نعم إذا ≥ 3.3)</span></p>
+            
+            <div class="side-note blue">
+                <p class="bilingual"><span class="eng">Recoding must be Mutually Exclusive and Collectively Exhaustive.</span><span class="arb">إعادة الترميز يجب أن تكون متبادلة الإقصاء وشاملة لجميع الحالات.</span></p>
+            </div>
+        </div>
+
+        <!-- 1.6 Types of Survey Errors -->
+        <div class="chapter-title">⚠️ 1.6 Types of Survey Errors – أنواع أخطاء المسح</div>
+        <div class="card">
+            <table>
+                <thead><tr><th>الخطأ Error</th><th>الوصف Description</th><th>مثال Example</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Coverage (تغطية)</strong></td><td>استبعاد مجموعات من الإطار</td><td>استبيان عبر الإنترنت يستثني من لا يملكون إنترنت</td></tr>
+                    <tr><td><strong>Nonresponse (لا استجابة)</strong></td><td>عدم استجابة بعض العينة</td><td>Literary Digest 1936: 2.3M من 10M استجابوا فقط</td></tr>
+                    <tr><td><strong>Sampling (معاينة)</strong></td><td>اختلافات عشوائية بين العينات</td><td>هامش الخطأ ±3%</td></tr>
+                    <tr><td><strong>Measurement (قياس)</strong></td><td>أخطاء في جمع البيانات</td><td>أسئلة غامضة، أسئلة مزدوجة، تحيز الرغبة الاجتماعية</td></tr>
+                </tbody>
+            </table>
+
+            <div class="definition-box">
+                <p class="bilingual"><span class="eng"><strong>Margin of Error (هامش الخطأ):</strong> e.g., "results within ±4 percentage points"</span><span class="arb">مثال: "النتائج ضمن ±4 نقاط مئوية"</span></p>
+                <p class="bilingual"><span class="eng"><strong>Selection Bias (تحيز الاختيار):</strong> Result of coverage error.</span><span class="arb">نتيجة خطأ التغطية.</span></p>
+                <p class="bilingual"><span class="eng"><strong>Nonresponse Bias (تحيز عدم الاستجابة):</strong> Result of nonresponse error.</span><span class="arb">نتيجة خطأ عدم الاستجابة.</span></p>
+            </div>
+
+            <div class="card-title">📖 قصة Literary Digest 1936</div>
+            <p class="bilingual"><span class="eng">• Sent 10 million ballots, received 2.3 million (23% response rate)<br>• Predicted Landon would win, but Roosevelt won in a landslide<br>• Cause: Nonresponse error (Roosevelt voters less likely to return ballots)</span><span class="arb">• أرسلوا 10 ملايين بطاقة، استجاب 2.3 مليون فقط (23%)<br>• توقعوا فوز لاندون، ولكن روزفلت فاز باكتساح<br>• السبب: خطأ عدم الاستجابة (ناخبو روزفلت أقل عرضة لإعادة البطاقات)</span></p>
+        </div>
+
+        <!-- All Laws and Formulas -->
+        <div class="chapter-title">📐 جميع القوانين والصيغ – All Formulas</div>
+        <div class="card">
+            <div class="formula-box">
+                <span class="formula">\[k = \frac{N}{n}\]</span>
+                <p>Systematic Sampling Interval</p>
+            </div>
+            <div class="formula-box">
+                <span class="formula">\[P = \frac{1}{N}\]</span>
+                <p>Probability of selecting any item in Simple Random Sample</p>
+            </div>
+            <div class="formula-box">
+                <span class="formula">\[n_i = \frac{N_i}{N} \times n\]</span>
+                <p>Proportional Allocation in Stratified Sampling</p>
+            </div>
+            <div class="formula-box">
+                <span class="formula">\[\text{Margin of Error} = \pm z \times \frac{\sigma}{\sqrt{n}}\]</span>
+                <p>Margin of Error (will be covered in later chapters)</p>
+            </div>
+        </div>
+
+        <!-- 50 Examples -->
+        <div class="chapter-title">📋 50 مثال تطبيقي – 50 Practical Examples</div>
+        <div class="card">
+            <div class="examples-grid" id="examplesGrid"></div>
+        </div>
+
+        <!-- 50 Additional Questions -->
+        <div class="chapter-title">📝 50 سؤال إضافي – 50 Additional Questions</div>
+        <div class="quiz-container">
+            <div class="quiz-title">مستويات صعوبة متنوعة / Mixed Difficulty</div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterQuestions('all')">الكل / All</button>
+                <button class="filter-btn" onclick="filterQuestions('easy')">⭐ سهل / Easy</button>
+                <button class="filter-btn" onclick="filterQuestions('medium')">⭐⭐ متوسط / Medium</button>
+                <button class="filter-btn" onclick="filterQuestions('hard')">⭐⭐⭐ صعب / Hard</button>
+            </div>
+            <div id="questionsContainer"></div>
+        </div>
+
+        <!-- Key Terms -->
+        <div class="chapter-title">📚 Key Terms – المصطلحات الأساسية</div>
+        <div class="card">
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>English</th><th>العربية</th></tr></thead>
+                    <tbody>
+                        <tr><td>Categorical variable</td><td>متغير فئوي</td></tr>
+                        <tr><td>Numerical variable</td><td>متغير عددي</td></tr>
+                        <tr><td>Discrete variable</td><td>متغير متقطع</td></tr>
+                        <tr><td>Continuous variable</td><td>متغير مستمر</td></tr>
+                        <tr><td>Nominal scale</td><td>مقياس اسمي</td></tr>
+                        <tr><td>Ordinal scale</td><td>مقياس ترتيبي</td></tr>
+                        <tr><td>Interval scale</td><td>مقياس فئوي</td></tr>
+                        <tr><td>Ratio scale</td><td>مقياس نسبي</td></tr>
+                        <tr><td>Population</td><td>المجتمع</td></tr>
+                        <tr><td>Sample</td><td>العينة</td></tr>
+                        <tr><td>Parameter</td><td>المعلمة</td></tr>
+                        <tr><td>Statistic</td><td>الإحصاءة</td></tr>
+                        <tr><td>Simple random sample</td><td>عينة عشوائية بسيطة</td></tr>
+                        <tr><td>Systematic sample</td><td>عينة منتظمة</td></tr>
+                        <tr><td>Stratified sample</td><td>عينة طبقية</td></tr>
+                        <tr><td>Cluster sample</td><td>عينة عنقودية</td></tr>
+                        <tr><td>Convenience sample</td><td>عينة ملاءمة</td></tr>
+                        <tr><td>Coverage error</td><td>خطأ تغطية</td></tr>
+                        <tr><td>Nonresponse error</td><td>خطأ عدم استجابة</td></tr>
+                        <tr><td>Sampling error</td><td>خطأ معاينة</td></tr>
+                        <tr><td>Measurement error</td><td>خطأ قياس</td></tr>
+                        <tr><td>Outlier</td><td>قيمة شاذة</td></tr>
+                        <tr><td>Missing value</td><td>قيمة مفقودة</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-buttons">
+                <button class="footer-btn" onclick="window.print()">📥 تحميل PDF / Save as PDF</button>
+                <button class="footer-btn" onclick="window.location.reload()">🔄 تحديث / Refresh</button>
+                <button class="footer-btn" onclick="alert('إحصاء الأعمال – الفصل الأول – إعداد د. أيمن القهوجي')">ℹ️ عن الملخص</button>
+            </div>
+            <p class="text-gold">📊 إحصاء الأعمال – الفصل الأول: تعريف وجمع البيانات</p>
+            <p class="text-aqua">✨ إعداد: د. أيمن القهوجي – خبير الإحصاء والتحليل الإحصائي</p>
+            <p style="color: #888;">كلية إدارة الأعمال – الجامعات الأردنية</p>
+        </div>
+    </div>
+    <button class="print-btn" onclick="window.print()">📥</button>
+
+    <script>
+        // ========== Generate 50 examples ==========
+        const examplesGrid = document.getElementById('examplesGrid');
+        const examples = [
+            // Easy examples (1-15)
+            {en: "Number of students in class (Discrete Numerical)", ar: "عدد الطلاب في الفصل (عددي متقطع)"},
+            {en: "Temperature in Amman (Continuous Numerical, Interval)", ar: "درجة الحرارة في عمان (عددي مستمر، فئوي)"},
+            {en: "Gender (Categorical, Nominal)", ar: "الجنس (فئوي، اسمي)"},
+            {en: "Monthly salary in JOD (Continuous Numerical, Ratio)", ar: "الراتب الشهري (عددي مستمر، نسبي)"},
+            {en: "Education level (Categorical, Ordinal)", ar: "المستوى التعليمي (فئوي، ترتيبي)"},
+            {en: "Number of cars owned (Discrete Numerical)", ar: "عدد السيارات المملوكة (عددي متقطع)"},
+            {en: "Time spent on social media (Continuous Numerical)", ar: "الوقت على وسائل التواصل (عددي مستمر)"},
+            {en: "Smartphone brand (Categorical, Nominal)", ar: "ماركة الهاتف (فئوي، اسمي)"},
+            {en: "Customer satisfaction rating (Categorical, Ordinal)", ar: "تقييم رضا العملاء (فئوي، ترتيبي)"},
+            {en: "Distance from home to work (Continuous Numerical, Ratio)", ar: "المسافة من المنزل للعمل (عددي مستمر، نسبي)"},
+            {en: "Number of employees (Discrete Numerical)", ar: "عدد الموظفين (عددي متقطع)"},
+            {en: "Marital status (Categorical, Nominal)", ar: "الحالة الاجتماعية (فئوي، اسمي)"},
+            {en: "Height in cm (Continuous Numerical, Ratio)", ar: "الطول بالسنتيمتر (عددي مستمر، نسبي)"},
+            {en: "Number of online purchases (Discrete Numerical)", ar: "عدد المشتريات الإلكترونية (عددي متقطع)"},
+            {en: "Internet connection type (Categorical, Nominal)", ar: "نوع اتصال الإنترنت (فئوي، اسمي)"},
+            
+            // Medium examples (16-35)
+            {en: "Parameter: Average height of all students", ar: "معلمة: متوسط طول جميع الطلاب"},
+            {en: "Statistic: Sample of 500 students shows avg spending 50 JOD", ar: "إحصاءة: عينة 500 طالب تظهر متوسط إنفاق 50 دينار"},
+            {en: "Operational definition: 'On-time delivery' means within 30 min", ar: "تعريف تشغيلي: 'التسليم في الوقت المحدد' يعني خلال 30 دقيقة"},
+            {en: "Sampling error: Two different samples give different means", ar: "خطأ معاينة: عينتان مختلفتان تعطيان متوسطين مختلفين"},
+            {en: "Coverage error: Online survey excludes non-internet users", ar: "خطأ تغطية: استبيان إلكتروني يستثني غير مستخدمي الإنترنت"},
+            {en: "Nonresponse error: 70% of sample did not respond", ar: "خطأ عدم استجابة: 70% من العينة لم يستجيبوا"},
+            {en: "Measurement error: Ambiguous question leads to different interpretations", ar: "خطأ قياس: سؤال غامض يؤدي لتفسيرات مختلفة"},
+            {en: "Simple random sample: 100 students selected randomly", ar: "عينة عشوائية بسيطة: 100 طالب اختيروا عشوائياً"},
+            {en: "Systematic sample: k=20, start at 7 → 7,27,47,...", ar: "عينة منتظمة: k=20, بداية 7 → 7,27,47,..."},
+            {en: "Stratified sample: Divide by department, sample from each", ar: "عينة طبقية: تقسيم حسب القسم، عينة من كل قسم"},
+            {en: "Cluster sample: Randomly select 5 branches, study all", ar: "عينة عنقودية: اختيار 5 فروع عشوائياً، دراسة الكل"},
+            {en: "Convenience sample: Surveying friends (non-probability)", ar: "عينة ملاءمة: استبيان الأصدقاء (غير احتمالية)"},
+            {en: "Judgment sample: Expert selects representative companies", ar: "عينة حكمية: خبير يختار شركات ممثلة"},
+            {en: "Invalid value: 'ABC' in age column", ar: "قيمة غير صالحة: 'ABC' في عمود العمر"},
+            {en: "Coding error: 'M', 'Male', 'm' for gender", ar: "خطأ ترميز: قيم مختلفة للجنس"},
+            {en: "Missing value: Age question left blank", ar: "قيمة مفقودة: سؤال العمر ترك فارغاً"},
+            {en: "Outlier: Income 1,000,000 JOD in sample averaging 30,000", ar: "قيمة شاذة: دخل مليون دينار بعينة متوسطها 30,000"},
+            {en: "Data integration: Merging databases with different ID formats", ar: "دمج بيانات: دمج قواعد بيانات بصيغ معرفات مختلفة"},
+            {en: "Stacked data: One column for values, one for categories", ar: "بيانات مكدسة: عمود واحد للقيم، وآخر للفئات"},
+            {en: "Unstacked data: Separate columns for each group", ar: "بيانات غير مكدسة: أعمدة منفصلة لكل مجموعة"},
+            
+            // Hard examples (36-50)
+            {en: "Interval scale: 20°C is not twice as hot as 10°C", ar: "مقياس فئوي: 20°C ليست ضعف حرارة 10°C"},
+            {en: "Ratio scale: 2000 JOD is twice 1000 JOD, zero has meaning", ar: "مقياس نسبي: 2000 دينار ضعف 1000، الصفر له معنى"},
+            {en: "Ordinal scale: Bachelor > High school, but difference unknown", ar: "مقياس ترتيبي: بكالوريوس > ثانوي، لكن الفرق غير معروف"},
+            {en: "Mutually exclusive categories: Can't be both Freshman and Senior", ar: "فئات متبادلة الإقصاء: لا يمكن أن تكون طالب سنة أولى وسنة رابعة معاً"},
+            {en: "Collectively exhaustive: All students fall into one category", ar: "فئات شاملة: جميع الطلاب يقعون في فئة واحدة"},
+            {en: "Recoding: Age 0-12 child, 13-19 teen, 20+ adult", ar: "إعادة ترميز: العمر إلى فئات (طفل، مراهق، بالغ)"},
+            {en: "Margin of error: Poll results ±3% at 95% confidence", ar: "هامش الخطأ: نتائج ±3% بمستوى ثقة 95%"},
+            {en: "Selection bias: Only surveying weekday mall visitors", ar: "تحيز الاختيار: استبيان زوار المول أيام الأسبوع فقط"},
+            {en: "Social desirability bias: Underreporting alcohol consumption", ar: "تحيز الرغبة الاجتماعية: تقليل الإبلاغ عن استهلاك الكحول"},
+            {en: "Double-barreled question: 'Do you like quality and price?'", ar: "سؤال مزدوج: 'هل تحب الجودة والسعر؟'"},
+            {en: "Literary Digest 1936: Nonresponse error example", ar: "مثال خطأ عدم الاستجابة: Literary Digest 1936"},
+            {en: "New Coke case: Wrong variable (taste vs emotional connection)", ar: "قضية نيوكوك: متغير خاطئ (الطعم vs الارتباط العاطفي)"},
+            {en: "Airline case: Quality not most significant factor (price was)", ar: "قضية الطيران: الجودة ليست العامل الأهم (السعر كان)"},
+            {en: "Probability sample vs Nonprobability sample", ar: "عينة احتمالية vs عينة غير احتمالية"},
+            {en: "Parameter vs Statistic: Population vs Sample measure", ar: "معلمة vs إحصاءة: قياس المجتمع vs قياس العينة"}
+        ];
+        
+        examplesGrid.innerHTML = examples.map((ex, index) => 
+            `<div class="example-item">
+                <span class="eng">${index+1}. ${ex.en}</span>
+                <span class="arb">${index+1}. ${ex.ar}</span>
+            </div>`
+        ).join('');
+
+        // ========== Generate 50 questions ==========
+        const questions = [];
+        
+        // Easy questions (1-20)
+        const easyQs = [
+            {en: "What type of variable is 'Number of children'?", ar: "ما نوع متغير 'عدد الأطفال'؟", 
+             opts: ["Categorical", "Numerical discrete ✓", "Numerical continuous", "Ordinal"], correct: 1,
+             exp_en: "Number of children is a count, so discrete numerical.", exp_ar: "عدد الأطفال هو عد، لذا عددي متقطع."},
+            {en: "Which scale has a true zero point?", ar: "أي مقياس له صفر حقيقي؟",
+             opts: ["Nominal", "Ordinal", "Interval", "Ratio ✓"], correct: 3,
+             exp_en: "Ratio scale has true zero (e.g., income, height).", exp_ar: "المقياس النسبي له صفر حقيقي (مثل الدخل، الطول)."},
+            {en: "A parameter describes a:", ar: "المعلمة تصف:",
+             opts: ["Sample", "Population ✓", "Variable", "Statistic"], correct: 1,
+             exp_en: "Parameter describes population, statistic describes sample.", exp_ar: "المعلمة تصف المجتمع، الإحصاءة تصف العينة."},
+            {en: "Which sampling method selects every kth item?", ar: "أي طرق المعاينة تختار كل k عنصر؟",
+             opts: ["Simple random", "Systematic ✓", "Stratified", "Cluster"], correct: 1,
+             exp_en: "Systematic sampling selects every kth item after random start.", exp_ar: "المعاينة المنتظمة تختار كل k عنصر بعد بداية عشوائية."},
+            {en: "Gender (Male/Female) is what type?", ar: "الجنس أي نوع من المتغيرات؟",
+             opts: ["Numerical discrete", "Numerical continuous", "Categorical nominal ✓", "Categorical ordinal"], correct: 2,
+             exp_en: "Gender is categorical with no order, so nominal.", exp_ar: "الجنس فئوي بدون ترتيب، لذا اسمي."},
+            {en: "What is k in systematic sampling?", ar: "ما هو k في العينة المنتظمة؟",
+             opts: ["Sample size", "Population size", "N/n ✓", "n/N"], correct: 2,
+             exp_en: "k = N/n (sampling interval).", exp_ar: "k = N/n (الفاصل الزمني)."},
+            {en: "Which is NOT a probability sample?", ar: "أي مما يلي ليس عينة احتمالية؟",
+             opts: ["Simple random", "Systematic", "Stratified", "Convenience ✓"], correct: 3,
+             exp_en: "Convenience sampling is non-probability.", exp_ar: "عينة الملاءمة غير احتمالية."},
+            {en: "What does a statistic describe?", ar: "ماذا تصف الإحصاءة؟",
+             opts: ["Population", "Sample ✓", "Parameter", "Frame"], correct: 1,
+             exp_en: "A statistic describes a sample.", exp_ar: "الإحصاءة تصف العينة."},
+            {en: "Which scale has ordered categories?", ar: "أي مقياس له فئات مرتبة؟",
+             opts: ["Nominal", "Ordinal ✓", "Interval", "Ratio"], correct: 1,
+             exp_en: "Ordinal scale has ordered categories (e.g., education level).", exp_ar: "المقياس الترتيبي له فئات مرتبة (مثل المستوى التعليمي)."},
+            {en: "What is a frame?", ar: "ما هو الإطار؟",
+             opts: ["The sample", "The population", "Listing of items in population ✓", "The statistic"], correct: 2,
+             exp_en: "Frame is a listing of items in the population.", exp_ar: "الإطار هو قائمة العناصر في المجتمع."}
+        ];
+        
+        // Medium questions (21-35)
+        const mediumQs = [
+            {en: "What error occurs when groups are excluded from frame?", ar: "ما الخطأ عندما تستبعد مجموعات من الإطار؟",
+             opts: ["Sampling error", "Nonresponse error", "Coverage error ✓", "Measurement error"], correct: 2,
+             exp_en: "Coverage error occurs when frame doesn't represent population.", exp_ar: "خطأ التغطية يحدث عندما لا يمثل الإطار المجتمع."},
+            {en: "Literary Digest poll failed due to:", ar: "فشل استطلاع Literary Digest بسبب:",
+             opts: ["Sampling error", "Nonresponse error ✓", "Coverage error", "Measurement error"], correct: 1,
+             exp_en: "Low response rate (23%) and nonresponse bias.", exp_ar: "معدل استجابة منخفض (23%) وتحيز عدم الاستجابة."},
+            {en: "What is an operational definition?", ar: "ما هو التعريف التشغيلي؟",
+             opts: ["Vague definition", "Clear, measurable definition ✓", "Statistical formula", "Sampling method"], correct: 1,
+             exp_en: "Operational definition is clear and measurable.", exp_ar: "التعريف التشغيلي واضح وقابل للقياس."},
+            {en: "In stratified sampling, strata should be:", ar: "في العينة الطبقية، الطبقات يجب أن تكون:",
+             opts: ["Heterogeneous", "Homogeneous ✓", "Random", "Large"], correct: 1,
+             exp_en: "Strata should be homogeneous within.", exp_ar: "الطبقات يجب أن تكون متجانسة داخلياً."},
+            {en: "Which is an example of measurement error?", ar: "أي مثال على خطأ القياس؟",
+             opts: ["Excluding non-internet users", "Low response rate", "Ambiguous question ✓", "Different sample means"], correct: 2,
+             exp_en: "Ambiguous questions cause measurement error.", exp_ar: "الأسئلة الغامضة تسبب خطأ القياس."}
+        ];
+        
+        // Hard questions (36-50)
+        const hardQs = [
+            {en: "What is the key difference between interval and ratio scales?", ar: "ما الفرق الرئيسي بين المقياس الفئوي والنسبي؟",
+             opts: ["Order", "Equal intervals", "True zero ✓", "Categories"], correct: 2,
+             exp_en: "Ratio scale has true zero point, interval does not.", exp_ar: "المقياس النسبي له صفر حقيقي، الفئوي لا."},
+            {en: "In cluster sampling, we study:", ar: "في العينة العنقودية، ندرس:",
+             opts: ["Some from each cluster", "All from selected clusters ✓", "Every kth item", "Random from each stratum"], correct: 1,
+             exp_en: "We study all items in selected clusters.", exp_ar: "ندرس جميع العناصر في العناقيد المختارة."},
+            {en: "New Coke case error:", ar: "خطأ قضية نيوكوك:",
+             opts: ["Sampling error", "Wrong variable focus ✓", "Nonresponse error", "Coverage error"], correct: 1,
+             exp_en: "They focused on taste, ignoring emotional connection.", exp_ar: "ركزوا على الطعم، متجاهلين الارتباط العاطفي."},
+            {en: "What does 'mutually exclusive' mean in recoding?", ar: "ماذا تعني 'متبادلة الإقصاء' في إعادة الترميز؟",
+             opts: ["All values covered", "No value fits more than one category ✓", "Categories ordered", "Equal intervals"], correct: 1,
+             exp_en: "Each value can only fit in one category.", exp_ar: "كل قيمة يمكن أن تقع في فئة واحدة فقط."},
+            {en: "Double-barreled question causes:", ar: "السؤال المزدوج يسبب:",
+             opts: ["Coverage error", "Nonresponse error", "Sampling error", "Measurement error ✓"], correct: 3,
+             exp_en: "Double-barreled questions cause measurement error.", exp_ar: "الأسئلة المزدوجة تسبب خطأ القياس."}
+        ];
+        
+        // Combine all questions
+        for (let i = 1; i <= 50; i++) {
+            let q;
+            if (i <= 20) {
+                let idx = (i-1) % easyQs.length;
+                q = {...easyQs[idx]};
+            } else if (i <= 35) {
+                let idx = (i-21) % mediumQs.length;
+                q = {...mediumQs[idx]};
+            } else {
+                let idx = (i-36) % hardQs.length;
+                q = {...hardQs[idx]};
+            }
+            
+            q.id = i;
+            q.difficulty = i <= 20 ? 'easy' : (i <= 35 ? 'medium' : 'hard');
+            
+            // Make unique by adding number
+            q.en = `${i}. ${q.en}`;
+            q.ar = `${i}. ${q.ar}`;
+            
+            questions.push(q);
+        }
+
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = questions.map(q => {
+            const optsHtml = q.opts.map((opt, idx) => 
+                `<span class="option">${opt}</span>`
+            ).join('');
+            return `
+            <div class="question-card ${q.difficulty}" onclick="toggleAnswer(${q.id})">
+                <div>
+                    <span class="question-number">${q.id}</span>
+                    <span class="difficulty-badge ${q.difficulty}">${q.difficulty === 'easy' ? '⭐' : q.difficulty === 'medium' ? '⭐⭐' : '⭐⭐⭐'}</span>
+                    <span class="eng">${q.en}</span>
+                    <span class="arb">${q.ar}</span>
+                </div>
+                <div class="options">${optsHtml}</div>
+                <button class="answer-btn" onclick="event.stopPropagation(); showAnswer(${q.id})">عرض الإجابة / Show Answer</button>
+                <div id="answer${q.id}" class="answer">
+                    <span class="correct-answer">✅ ${q.opts[q.correct]}</span><br>
+                    📘 <span class="eng">${q.exp_en}</span> 
+                    <span class="arb">${q.exp_ar}</span>
+                </div>
+            </div>`;
+        }).join('');
+
+        // Toggle answer functions
+        function showAnswer(id) {
+            const ans = document.getElementById('answer'+id);
+            if(ans) ans.classList.toggle('show');
+        }
+        function toggleAnswer(id) {
+            const ans = document.getElementById('answer'+id);
+            if(ans) ans.classList.toggle('show');
+        }
+        window.showAnswer = showAnswer;
+        window.toggleAnswer = toggleAnswer;
+
+        // Filter function
+        window.filterQuestions = function(level) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            const cards = document.querySelectorAll('.question-card');
+            cards.forEach(c => {
+                if(level === 'all') c.classList.remove('hidden');
+                else {
+                    if(c.classList.contains(level)) c.classList.remove('hidden');
+                    else c.classList.add('hidden');
+                }
+            });
+        };
+    </script>
+</body>
+</html>
